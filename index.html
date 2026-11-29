@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="The portfolio of Vishwas Ballenahalli Shivarudrappa, an IT and application operations professional based in Stuttgart, Germany.">
+  <title>Vishwas Ballenahalli Shivarudrappa — IT Operations</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f0f3f9;
+      --muted: #9aa5b7;
+      --dim: #697589;
+      --bg: #070a12;
+      --panel: rgba(15, 20, 32, .78);
+      --line: rgba(170, 190, 218, .13);
+      --cyan: #66e4ee;
+      --violet: #9b8cff;
+      --mint: #a4f3d4;
+      --body-copy: #adb8c9;
+      --body-strong: #c5ceda;
+      --tag-copy: #b9c5d6;
+      --header-bg: rgba(7, 10, 18, .8);
+      --surface: rgba(13, 18, 29, .72);
+      --surface-gradient: linear-gradient(145deg, rgba(20, 27, 42, .72), rgba(13, 17, 28, .58));
+      --chip-bg: rgba(255, 255, 255, .025);
+      --contact-bg: radial-gradient(ellipse at 0% 50%, rgba(46, 137, 155, .12), transparent 45%), rgba(14, 19, 31, .75);
+      --ambient-violet: rgba(80, 71, 183, .16);
+      --ambient-cyan: rgba(37, 135, 153, .08);
+      --grid-line: rgba(147, 169, 204, .035);
+      --button-primary-text: #c6fbfc;
+      --button-secondary-text: #c6cedb;
+      --button-hover-border: rgba(102, 228, 238, .5);
+      --max: 1160px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% 5%, var(--ambient-violet), transparent 34rem),
+        radial-gradient(ellipse at 5% 42%, var(--ambient-cyan), transparent 30rem),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --ink: #142033;
+      --muted: #46566f;
+      --dim: #58677c;
+      --bg: #f4f7fb;
+      --panel: rgba(255, 255, 255, .9);
+      --line: rgba(35, 55, 82, .17);
+      --cyan: #087d8c;
+      --violet: #5948c3;
+      --mint: #087353;
+      --body-copy: #40516a;
+      --body-strong: #2a3b54;
+      --tag-copy: #40516a;
+      --header-bg: rgba(244, 247, 251, .88);
+      --surface: rgba(255, 255, 255, .82);
+      --surface-gradient: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(235, 241, 249, .92));
+      --chip-bg: rgba(20, 32, 51, .035);
+      --contact-bg: radial-gradient(ellipse at 0% 50%, rgba(8, 125, 140, .09), transparent 45%), rgba(255, 255, 255, .9);
+      --ambient-violet: rgba(116, 100, 203, .08);
+      --ambient-cyan: rgba(8, 125, 140, .07);
+      --grid-line: rgba(46, 68, 101, .055);
+      --button-primary-text: #064a54;
+      --button-secondary-text: #25364a;
+      --button-hover-border: rgba(8, 125, 140, .55);
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 84%);
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 680;
+      letter-spacing: -.025em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 31px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(102, 228, 238, .45);
+      border-radius: 9px;
+      color: var(--cyan);
+      font: 700 .73rem var(--mono);
+      box-shadow: inset 0 0 18px rgba(102, 228, 238, .08), 0 0 16px rgba(102, 228, 238, .09);
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 33px); }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .78rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--ink);
+      font-size: .73rem;
+      cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--button-hover-border); }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    :root[data-theme="light"] .orbit::before { border-color: rgba(8, 125, 140, .52); }
+    :root[data-theme="light"] .orbit::after { border-color: rgba(89, 72, 195, .42); }
+    :root[data-theme="light"] .orbit-ring { border-color: rgba(8, 125, 140, .4); }
+
+    .hero {
+      position: relative;
+      min-height: min(790px, calc(100svh - 76px));
+      display: grid;
+      align-items: center;
+      padding-block: 92px 110px;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(280px, .82fr); align-items: center; gap: 5vw; perspective: 1300px; transform-style: preserve-3d; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      color: var(--cyan);
+      font: 500 .71rem var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 23px; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.8rem, 6.7vw, 6.05rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 620;
+    }
+    h1 span {
+      display: block;
+      padding-top: .13em;
+      background: linear-gradient(98deg, #f1f4fc 10%, #a8c4ff 56%, #72e5e8 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy { max-width: 600px; margin: 27px 0 0; color: var(--body-copy); font-size: clamp(1rem, 1.4vw, 1.16rem); }
+    .hero-copy strong { color: var(--ink); font-weight: 560; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: .83rem;
+      font-weight: 590;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--button-hover-border); }
+    .button-primary { border-color: rgba(102, 228, 238, .38); background: rgba(102, 228, 238, .1); color: var(--button-primary-text); }
+    .button-secondary { color: var(--button-secondary-text); background: var(--chip-bg); }
+    .button svg { width: 15px; height: 15px; }
+
+    .orbit {
+      position: relative;
+      width: min(100%, 410px);
+      aspect-ratio: 1;
+      justify-self: end;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      perspective: 900px;
+    }
+    .orbit::before, .orbit::after, .orbit-ring {
+      position: absolute;
+      inset: 7%;
+      border: 2px solid rgba(117, 204, 232, .48);
+      border-radius: 50%;
+      content: "";
+    }
+    .orbit::before { transform: rotateX(68deg) rotate(-23deg); animation: ringSpin 18s linear infinite; }
+    .orbit::after { inset: 17%; border-color: rgba(102, 228, 238, .44); transform: rotateX(68deg) rotate(37deg); animation: ringSpinReverse 24s linear infinite; }
+    .orbit-ring { inset: 27%; border: 2px solid rgba(155, 140, 255, .38); transform: rotateX(63deg) rotateY(-12deg); animation: ringBreath 6s ease-in-out infinite; }
+    .orbit.is-paused::before, .orbit.is-paused::after, .orbit.is-paused .orbit-ring, .orbit.is-paused .orbit-node { animation-play-state: paused; }
+    .orbit-canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+    .orbit-hint {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 1%;
+      color: var(--body-strong);
+      font: 600 .68rem var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(102,228,238,.28);
+      white-space: nowrap;
+    }
+    .scene-toggle {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      bottom: 0;
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--header-bg);
+      color: var(--ink);
+      font: 600 .65rem var(--mono);
+      cursor: pointer;
+    }
+    .scene-toggle:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+    .scene-toggle:disabled { cursor: not-allowed; opacity: .8; }
+    .orbit-node {
+      position: absolute;
+      width: 10px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
+    }
+    .orbit-node.one { top: 19%; left: 21%; }
+    .orbit-node.two { right: 12%; top: 51%; width: 7px; background: var(--violet); box-shadow: 0 0 14px var(--violet); }
+    .orbit-node.three { bottom: 17%; left: 38%; width: 6px; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .orbit-node.one { animation: nodeFloat 4.5s ease-in-out infinite; }
+    .orbit-node.two { animation: nodeFloat 5.5s ease-in-out -1.5s infinite; }
+    .orbit-node.three { animation: nodeFloat 4.8s ease-in-out -2.7s infinite; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 38px;
+      color: var(--body-copy);
+      font-size: .77rem;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 11px rgba(164,243,212,.7); }
+
+    section { padding-block: 105px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+    .section-kicker { margin: 0 0 10px; color: var(--cyan); font: .67rem var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 570; }
+    .section-aside { max-width: 330px; margin: 0 0 3px; color: var(--muted); font-size: .91rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 7vw, 94px); align-items: start; }
+    .lead { max-width: 670px; margin: 0; color: var(--body-strong); font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.55; letter-spacing: -.025em; }
+    .lead em { color: var(--cyan); font-style: normal; }
+    .about-copy { margin: 20px 0 0; color: var(--muted); font-size: .95rem; }
+    .fact-panel {
+      position: relative;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-gradient);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .fact-panel:hover { transform: perspective(900px) translateY(-4px) rotateX(1deg); border-color: rgba(102,228,238,.32); box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+    .fact-panel::after { position: absolute; width: 170px; height: 170px; top: -85px; right: -80px; border: 1px solid rgba(102,228,238,.18); border-radius: 50%; box-shadow: 0 0 0 17px rgba(102,228,238,.025), 0 0 0 34px rgba(102,228,238,.02); content: ""; }
+    .fact-label { color: var(--dim); font: .65rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .fact-number { margin: 5px 0 0; color: var(--ink); font-size: 2.65rem; line-height: 1.1; letter-spacing: -.07em; font-weight: 590; }
+    .fact-note { margin: 7px 0 0; color: var(--muted); font-size: .84rem; }
+    .fact-divider { height: 1px; margin: 23px 0; background: var(--line); }
+    .interest-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--body-strong); font-size: .84rem; }
+    .interest-row span:last-child { color: var(--violet); font: .65rem var(--mono); text-transform: uppercase; }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 30px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      transform-style: preserve-3d;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .experience-card:hover, .skill-card:hover, .education-card:hover, .early-grid article:hover {
+      transform: perspective(1000px) translateY(-4px) rotateX(1deg) rotateY(-.35deg);
+      border-color: rgba(102,228,238,.3);
+      box-shadow: 0 16px 35px rgba(0,0,0,.11);
+    }
+    .experience-list { display: grid; gap: 12px; }
+    .experience-period { color: var(--cyan); font: .68rem/1.7 var(--mono); letter-spacing: .04em; }
+    .experience-title { margin: 0; font-size: 1.22rem; letter-spacing: -.025em; font-weight: 570; }
+    .experience-subtitle { margin: 4px 0 18px; color: var(--muted); font-size: .86rem; }
+    .experience-summary { max-width: 690px; margin: 0; color: var(--body-copy); font-size: .9rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+    .tag {
+      display: inline-flex;
+      padding: 5px 10px;
+      border: 1px solid rgba(162, 182, 211, .14);
+      border-radius: 999px;
+      color: var(--tag-copy);
+      background: var(--chip-bg);
+      font-size: .69rem;
+    }
+    .experience-footnote { margin: 18px 0 0; color: var(--dim); font-size: .75rem; }
+    .early-experience { margin-top: 40px; }
+    .early-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .early-grid article { padding: 19px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .early-grid article > span { color: var(--cyan); font: .63rem var(--mono); }
+    .early-grid h3 { margin: 11px 0 4px; font-size: .92rem; font-weight: 560; line-height: 1.4; }
+    .early-grid p { margin: 0; color: var(--muted); font-size: .8rem; }
+
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .skill-card {
+      min-height: 166px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .skill-index { color: var(--cyan); font: .66rem var(--mono); }
+    .skill-title { margin: 13px 0 13px; font-size: 1.05rem; font-weight: 560; letter-spacing: -.02em; }
+    .skill-card .tag-row { margin-top: 0; }
+    .skill-card .tag { border-color: transparent; padding: 0; background: none; color: var(--body-copy); font-size: .79rem; }
+    .skill-card .tag + .tag::before { margin-inline: 8px; color: #566176; content: "/"; }
+
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .education-card {
+      position: relative;
+      min-height: 180px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-gradient);
+      overflow: hidden;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .education-card::after { position: absolute; right: 20px; bottom: -36px; width: 100px; height: 100px; border: 1px solid rgba(155,140,255,.14); border-radius: 50%; box-shadow: 0 0 0 16px rgba(155,140,255,.025), 0 0 0 32px rgba(155,140,255,.02); content: ""; }
+    .education-type { color: var(--violet); font: .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .education-card h3 { margin: 12px 0 5px; font-size: 1.13rem; font-weight: 570; letter-spacing: -.025em; }
+    .education-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .languages, .credentials { margin-top: 40px; }
+    .language-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .language-list span, .credential-list span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--tag-copy); background: var(--chip-bg); font-size: .77rem; }
+    .language-list b { margin-right: 5px; color: var(--ink); font-weight: 560; }
+    .credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .credential-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .contact-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 38px;
+      padding: clamp(27px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--contact-bg);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .contact-box:hover { transform: perspective(1200px) rotateX(.6deg); border-color: rgba(102,228,238,.36); box-shadow: 0 18px 45px rgba(0,0,0,.1); }
+    .contact-box::after { position: absolute; top: -105px; right: 12%; width: 210px; aspect-ratio: 1; border: 1px solid rgba(102,228,238,.11); border-radius: 50%; box-shadow: 0 0 0 22px rgba(102,228,238,.018), 0 0 0 44px rgba(102,228,238,.014); content: ""; }
+    .contact-box h2 { font-size: clamp(1.8rem, 3.8vw, 2.8rem); }
+    .contact-box p { max-width: 550px; margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .contact-links a { position: relative; z-index: 1; }
+    footer { padding-block: 22px 32px; color: var(--dim); font: .68rem var(--mono); }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-row p { margin: 0; }
+    .reveal { opacity: 0; transform: translate3d(0, 14px, -16px) rotateX(1deg); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    @keyframes ringSpin { from { transform: rotateX(68deg) rotate(-23deg); } to { transform: rotateX(68deg) rotate(337deg); } }
+    @keyframes ringSpinReverse { from { transform: rotateX(68deg) rotate(37deg); } to { transform: rotateX(68deg) rotate(-323deg); } }
+    @keyframes ringBreath { 0%, 100% { transform: rotateX(63deg) rotateY(-12deg) scale(.96); opacity: .7; } 50% { transform: rotateX(63deg) rotateY(12deg) scale(1.04); opacity: 1; } }
+    @keyframes nodeFloat { 0%, 100% { transform: translate3d(0, 0, 12px); } 50% { transform: translate3d(0, -8px, 30px); } }
+    @keyframes statusPulse { 0%, 100% { box-shadow: 0 0 8px rgba(164,243,212,.45); } 50% { box-shadow: 0 0 16px rgba(164,243,212,.9); } }
+    .status-dot { animation: statusPulse 3s ease-in-out infinite; }
+
+    :root[data-theme="light"] h1 span { background-image: linear-gradient(98deg, #17253a 10%, #385c99 56%, #087d8c 100%); }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .orbit { position: absolute; width: 330px; top: 50%; right: -54px; transform: translateY(-50%); opacity: .78; z-index: 0; }
+      .hero-grid > div:first-child { position: relative; z-index: 1; }
+      .experience-card { grid-template-columns: 145px 1fr; gap: 20px; }
+      .about-grid { gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .nav { min-height: 67px; }
+      .brand { white-space: normal; font-size: .79rem; line-height: 1.2; }
+      .nav { gap: 10px; }
+      .brand { gap: 7px; }
+      .nav-actions { gap: 6px; flex-shrink: 0; }
+      .theme-toggle { min-height: 36px; padding: 5px 8px; gap: 5px; font-size: .68rem; }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      .menu-toggle { display: inline-flex; padding: 7px 8px; font-size: .72rem; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 9px 17px 15px;
+        border-bottom: 1px solid var(--line);
+        background: var(--header-bg);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 0; }
+      .hero { min-height: 690px; min-height: min(750px, calc(100svh - 67px)); padding-block: 77px 70px; }
+      .hero-grid { display: block; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4.2rem); }
+      .hero-copy { max-width: 470px; font-size: .98rem; }
+      .orbit { width: 250px; top: auto; right: -58px; bottom: -8px; transform: none; opacity: .76; z-index: 0; }
+      .orbit-hint { left: 3px; right: auto; bottom: 38px; font-size: .56rem; }
+      .hero-meta { gap: 14px 22px; margin-top: 29px; font-size: .72rem; }
+      section { padding-block: 75px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+      .section-aside { margin: 0; }
+      .about-grid, .skills-layout, .education-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 25px; }
+      .experience-card { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+      .experience-period { margin-bottom: 2px; }
+      .early-grid, .credentials { grid-template-columns: 1fr; }
+      .early-experience, .languages, .credentials { margin-top: 30px; }
+      .skill-card { min-height: 0; }
+      .contact-box { align-items: start; flex-direction: column; gap: 24px; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+      .orbit-node, .orbit::before, .orbit::after, .orbit-ring, .status-dot { animation: none !important; }
+      .fact-panel:hover, .experience-card:hover, .skill-card:hover, .education-card:hover, .early-grid article:hover, .contact-box:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+    @media (max-width: 370px) {
+      .theme-toggle span { display: none; }
+      .brand { font-size: .73rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">VB</span>
+        <span>Vishwas B. Shivarudrappa</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v1.4m0 10.2v1.4m6.5-6.5h-1.4M2.9 8H1.5m11.1-4.6-1 1m-7.2 7.2-1 1m9.2 0-1-1m-7.2-7.2-1-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 10.2A5.9 5.9 0 0 1 5.8 2.5a5.9 5.9 0 1 0 7.7 7.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span data-theme-label>Light</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title" style="border-top:0">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow">IT &amp; application operations</p>
+          <h1 id="hero-title">Vishwas Ballenahalli <span>Shivarudrappa</span></h1>
+          <p class="hero-copy"><strong>M.Sc. Information Technology student at the University of Stuttgart</strong> and IT/application operations professional, bringing 5+ years of experience across Windows, Azure, hybrid and on-premises environments.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">Explore experience
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+          <div class="hero-meta" aria-label="Profile details">
+            <span><i class="status-dot" aria-hidden="true"></i> Stuttgart, Germany</span>
+            <span>5+ years’ experience</span>
+          </div>
+        </div>
+        <div class="orbit">
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <canvas class="orbit-canvas" width="410" height="410" aria-hidden="true"></canvas>
+          <span class="orbit-node one" aria-hidden="true"></span>
+          <span class="orbit-node two" aria-hidden="true"></span>
+          <span class="orbit-node three" aria-hidden="true"></span>
+          <span class="orbit-hint">3D field · hover to tilt</span>
+          <button class="scene-toggle" type="button" aria-label="Pause 3D animation" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">01 / About</p><h2>Keeping technology<br>working for people.</h2></div>
+          <p class="section-aside">An operational focus spanning IT services, systems administration and continued technical study.</p>
+        </div>
+        <div class="about-grid reveal">
+          <div>
+            <p class="lead">I work across <em>IT and application operations</em>, with a foundation in administration, service management and clear technical documentation.</p>
+            <p class="about-copy">My experience spans Windows, Azure, hybrid and on-premises operations, supported by monitoring, ITSM practices, administration and clear documentation. Alongside my professional work, I am pursuing an M.Sc. in Information Technology and exploring quantum computing and technical demonstrations.</p>
+          </div>
+          <aside class="fact-panel" aria-label="Experience and interests">
+            <span class="fact-label">Professional experience</span>
+            <p class="fact-number">5<span style="color:var(--cyan)">+</span></p>
+            <p class="fact-note">Years across IT and application operations</p>
+            <div class="fact-divider"></div>
+            <div class="interest-row"><span>Quantum computing</span><span>Area of interest</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">02 / Experience</p><h2>Operations, end to end.</h2></div>
+          <p class="section-aside">Roles across enterprise application operations, service onboarding and IT administration.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-card reveal">
+            <div class="experience-period">APR 2026 — SEP 2026<br>LUDWIGSBURG, GERMANY</div>
+            <div>
+              <h3 class="experience-title">Working Student · Digital Business Solutions</h3>
+              <p class="experience-subtitle">MANN+HUMMEL</p>
+              <p class="experience-summary">Centralized application and asset inventory; validated service records, contacts, dependencies and governance; coordinated gap remediation; standardized workflows and documentation; translated requirements into tasks; and prepared portfolio and lifecycle documentation.</p>
+            </div>
+          </article>
+          <article class="experience-card reveal">
+            <div class="experience-period">FEB 2025 — SEP 2025<br>BENGALURU, INDIA</div>
+            <div>
+              <h3 class="experience-title">Consultant · Engineering and R&amp;D Services</h3>
+              <p class="experience-subtitle">Capgemini · Client: TotalEnergies SE</p>
+              <p class="experience-summary">Supported application operational onboarding, ownership and escalation readiness, dependency assessments, runbooks, support matrices, knowledge documentation and service maps. Contributed to release and change readiness and audit evidence.</p>
+            </div>
+          </article>
+          <article class="experience-card reveal">
+            <div class="experience-period">FEB 2023 — FEB 2025<br>BENGALURU, INDIA</div>
+            <div>
+              <h3 class="experience-title">Engineer · Application Operations Center</h3>
+              <p class="experience-subtitle">MANN+HUMMEL</p>
+              <p class="experience-summary">Performed enterprise Windows and Azure monitoring and operations, incident, problem and change handling, and release validation. Used Splunk, Dynatrace, New Relic and Icinga, with PowerShell and Azure CLI automation; supported patching, access, inventory, governance and documentation.</p>
+            </div>
+          </article>
+          <article class="experience-card reveal">
+            <div class="experience-period">SEP 2020 — FEB 2023<br>BENGALURU, INDIA</div>
+            <div>
+              <h3 class="experience-title">System Engineer · Assistant System Engineer · Trainee</h3>
+              <p class="experience-subtitle">Tata Consultancy Services · Client: American Express</p>
+              <p class="experience-summary">Provided 24×7 first-level support for a servicing portal and monitoring with Log Analytics, Application Insights, Splunk, Dynatrace and SQL Server; triaged issues and investigated root causes with Kusto. Supported Windows, OS, database and application patching, AppViewX and PowerShell certificate renewal, ITIL changes, RBAC, documentation and shift handovers.</p>
+            </div>
+          </article>
+        </div>
+        <div class="early-experience reveal">
+          <p class="section-kicker">Earlier experience</p>
+          <div class="early-grid">
+            <article><span>SEP 2019 — SEP 2020</span><h3>Intern · IoT and ASP.NET</h3><p>MTEM Associates</p></article>
+            <article><span>SEP 2017 — SEP 2019</span><h3>Academic Mentor</h3><p>CFAL India</p></article>
+            <article><span>JUN — JUL 2018</span><h3>Intern · Digital Innovation and Transformation</h3><p>Jio</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">03 / Skills</p><h2>Tools for reliable service.</h2></div>
+          <p class="section-aside">Core areas spanning systems, service delivery and operational visibility.</p>
+        </div>
+        <div class="skills-layout reveal">
+          <article class="skill-card"><span class="skill-index">A / 01</span><h3 class="skill-title">Platforms &amp; scripting</h3><div class="tag-row"><span class="tag">Windows Server</span><span class="tag">Active Directory user administration</span><span class="tag">Azure</span><span class="tag">Azure CLI</span><span class="tag">PowerShell</span></div></article>
+          <article class="skill-card"><span class="skill-index">A / 02</span><h3 class="skill-title">Monitoring &amp; data</h3><div class="tag-row"><span class="tag">Splunk</span><span class="tag">Dynatrace</span><span class="tag">New Relic</span><span class="tag">Icinga</span><span class="tag">Log Analytics</span><span class="tag">Application Insights</span><span class="tag">KQL</span><span class="tag">SQL Server</span></div></article>
+          <article class="skill-card"><span class="skill-index">A / 03</span><h3 class="skill-title">Service &amp; governance</h3><div class="tag-row"><span class="tag">ServiceNow</span><span class="tag">ITIL</span><span class="tag">RBAC</span><span class="tag">GDPR</span><span class="tag">ISO</span></div></article>
+          <article class="skill-card"><span class="skill-index">A / 04</span><h3 class="skill-title">Operations &amp; knowledge</h3><div class="tag-row"><span class="tag">AppViewX</span><span class="tag">Confluence</span><span class="tag">SharePoint</span><span class="tag">Patching</span><span class="tag">Asset inventory</span><span class="tag">Documentation</span><span class="tag">Monitoring</span></div></article>
+        </div>
+        <div class="languages reveal">
+          <p class="section-kicker">Languages</p>
+          <div class="language-list">
+            <span><b>English</b> Full Professional</span>
+            <span><b>German</b> A2</span>
+            <span><b>Hindi</b> Full Professional</span>
+            <span><b>Kannada</b> Native</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="section-kicker">04 / Education</p><h2>Learning in motion.</h2></div>
+          <p class="section-aside">Building on practical IT experience through continued study and curiosity.</p>
+        </div>
+        <div class="education-grid reveal">
+          <article class="education-card">
+            <span class="education-type">Oct 2025 — Oct 2027 · Currently enrolled</span>
+            <h3>M.Sc. Information Technology (INFOTECH)</h3>
+            <p>University of Stuttgart</p>
+          </article>
+          <article class="education-card">
+            <span class="education-type">Dec 2023 — Jan 2026</span>
+            <h3>M.Tech. Cloud Computing</h3>
+            <p>BITS Pilani</p>
+          </article>
+          <article class="education-card">
+            <span class="education-type">2016 — 2020</span>
+            <h3>B.E. Electronics and Communication Engineering</h3>
+            <p>Malnad College of Engineering · VTU</p>
+          </article>
+        </div>
+        <div class="credentials reveal">
+          <div>
+            <p class="section-kicker">Certifications</p>
+            <div class="credential-list">
+              <span>Microsoft Azure Fundamentals</span>
+              <span>Azure Data Fundamentals</span>
+              <span>Microsoft 365 Fundamentals</span>
+              <span>Power Platform Fundamentals</span>
+            </div>
+          </div>
+          <div>
+            <p class="section-kicker">Recognition</p>
+            <div class="credential-list">
+              <span>Deutschlandstipendium Scholar</span>
+              <span>Best Outgoing Student · Malnad College of Engineering (2019–2020)</span>
+              <span>Falcon Award</span>
+              <span>Best Team Award</span>
+              <span>Xcelerate Warrior</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div>
+            <p class="section-kicker">05 / Contact</p>
+            <h2>Let’s connect.</h2>
+            <p>Based in Stuttgart, Germany. Reach out by email or find me on LinkedIn and my portfolio site.</p>
+            <div class="contact-links">
+              <a class="button button-primary" href="mailto:vishwasmtc27@gmail.com">Email</a>
+              <a class="button button-secondary" href="https://linkedin.com/in/vishwasmtc" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="button button-secondary" href="https://vishwasmce.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a>
+            </div>
+          </div>
+          <a class="button button-secondary" href="#top">Back to top
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row wrap">
+      <p>Vishwas Ballenahalli Shivarudrappa</p>
+      <p>IT &amp; Application Operations · Stuttgart, Germany</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const themeButton = document.querySelector(".theme-toggle");
+    const themeLabel = themeButton.querySelector("[data-theme-label]");
+    const orbitScene = document.querySelector(".orbit");
+    const orbitCanvas = document.querySelector(".orbit-canvas");
+    const orbitHint = document.querySelector(".orbit-hint");
+    const sceneToggle = document.querySelector(".scene-toggle");
+    const orbitContext = orbitCanvas.getContext("2d");
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const cubeVertices = [
+      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+      [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
+    ];
+    const cubeFaces = [
+      { points: [4, 5, 6, 7], color: [46, 184, 212] },
+      { points: [0, 3, 2, 1], color: [85, 70, 174] },
+      { points: [5, 1, 2, 6], color: [132, 101, 232] },
+      { points: [0, 4, 7, 3], color: [26, 132, 164] },
+      { points: [7, 6, 2, 3], color: [173, 235, 246] },
+      { points: [0, 1, 5, 4], color: [75, 62, 148] }
+    ];
+    let sceneWidth = 0;
+    let sceneHeight = 0;
+    let sceneAngle = -.55;
+    let scenePitch = .48;
+    let targetPitch = .48;
+    let sceneRoll = 0;
+    let targetRoll = 0;
+    let lastSceneFrame = 0;
+    let sceneFrameId = 0;
+    let userPaused = false;
+    let scenePaused = motionPreference.matches;
+
+    function renderOrbitScene(timestamp, advance) {
+      if (!sceneWidth || !sceneHeight) return;
+      if (advance && !scenePaused && !motionPreference.matches && lastSceneFrame) {
+        sceneAngle += Math.min(timestamp - lastSceneFrame, 50) * .00078;
+      }
+      lastSceneFrame = timestamp;
+      scenePitch += (targetPitch - scenePitch) * .09;
+      sceneRoll += (targetRoll - sceneRoll) * .09;
+
+      const half = Math.min(sceneWidth, sceneHeight) * .17;
+      const focalLength = Math.min(sceneWidth, sceneHeight) * 1.8;
+      const cosineYaw = Math.cos(sceneAngle);
+      const sineYaw = Math.sin(sceneAngle);
+      const cosinePitch = Math.cos(scenePitch);
+      const sinePitch = Math.sin(scenePitch);
+      const cosineRoll = Math.cos(sceneRoll);
+      const sineRoll = Math.sin(sceneRoll);
+      const light = [-.34, .58, .74];
+      const transformed = cubeVertices.map(([unitX, unitY, unitZ]) => {
+        const x = unitX * half;
+        const y = unitY * half;
+        const z = unitZ * half;
+        const rolledX = x * cosineRoll - y * sineRoll;
+        const rolledY = x * sineRoll + y * cosineRoll;
+        const yawX = rolledX * cosineYaw + z * sineYaw;
+        const yawZ = -rolledX * sineYaw + z * cosineYaw;
+        const pitchY = rolledY * cosinePitch - yawZ * sinePitch;
+        const pitchZ = rolledY * sinePitch + yawZ * cosinePitch;
+        return [yawX, pitchY, pitchZ];
+      });
+      const projected = transformed.map(([x, y, z]) => {
+        const perspectiveScale = focalLength / (focalLength - z);
+        return [sceneWidth / 2 + x * perspectiveScale, sceneHeight / 2 - y * perspectiveScale];
+      });
+      const visibleFaces = cubeFaces.map((face) => {
+        const points = face.points.map((index) => transformed[index]);
+        const [ax, ay, az] = points[1].map((value, index) => value - points[0][index]);
+        const [bx, by, bz] = points[2].map((value, index) => value - points[0][index]);
+        const normal = [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
+        if (normal[2] <= 0) return null;
+        const length = Math.hypot(...normal);
+        const lightAmount = Math.max(0, normal.reduce((sum, value, index) => sum + value / length * light[index], 0));
+        return {
+          ...face,
+          index: cubeFaces.indexOf(face),
+          depth: points.reduce((sum, point) => sum + point[2], 0) / points.length,
+          normal,
+          lightAmount,
+          screenPoints: face.points.map((index) => projected[index])
+        };
+      }).filter(Boolean).sort((a, b) => a.depth - b.depth);
+
+      orbitContext.clearRect(0, 0, sceneWidth, sceneHeight);
+      const isLight = document.documentElement.dataset.theme === "light";
+      const edgeColor = isLight ? "rgba(12, 72, 103, .96)" : "rgba(192, 250, 255, .98)";
+      visibleFaces.forEach((face) => {
+        const brightness = .5 + face.lightAmount * .5;
+        const base = isLight
+          ? [[18, 110, 142], [76, 62, 155], [96, 76, 196], [19, 94, 132], [134, 200, 217], [61, 50, 127]][face.index]
+          : face.color;
+        const color = base.map((value) => Math.round(value * brightness));
+        const points = face.screenPoints;
+        orbitContext.beginPath();
+        orbitContext.moveTo(points[0][0], points[0][1]);
+        points.slice(1).forEach(([x, y]) => orbitContext.lineTo(x, y));
+        orbitContext.closePath();
+        orbitContext.fillStyle = `rgba(${color.join(",")}, .94)`;
+        orbitContext.shadowColor = isLight ? "rgba(8, 92, 130, .22)" : "rgba(64, 224, 245, .3)";
+        orbitContext.shadowBlur = 18;
+        orbitContext.fill();
+        orbitContext.shadowBlur = 0;
+        orbitContext.strokeStyle = edgeColor;
+        orbitContext.lineWidth = 2;
+        orbitContext.stroke();
+
+        orbitContext.save();
+        orbitContext.beginPath();
+        orbitContext.moveTo(points[0][0], points[0][1]);
+        points.slice(1).forEach(([x, y]) => orbitContext.lineTo(x, y));
+        orbitContext.closePath();
+        orbitContext.clip();
+        orbitContext.strokeStyle = isLight ? "rgba(255,255,255,.32)" : "rgba(211,250,255,.2)";
+        orbitContext.lineWidth = 1;
+        for (const step of [.25, .5, .75]) {
+          const mix = (start, end) => [start[0] + (end[0] - start[0]) * step, start[1] + (end[1] - start[1]) * step];
+          const horizontalStart = mix(points[0], points[3]);
+          const horizontalEnd = mix(points[1], points[2]);
+          const verticalStart = mix(points[0], points[1]);
+          const verticalEnd = mix(points[3], points[2]);
+          orbitContext.beginPath();
+          orbitContext.moveTo(...horizontalStart);
+          orbitContext.lineTo(...horizontalEnd);
+          orbitContext.moveTo(...verticalStart);
+          orbitContext.lineTo(...verticalEnd);
+          orbitContext.stroke();
+        }
+        orbitContext.restore();
+
+      });
+    }
+
+    function resizeOrbitScene() {
+      const bounds = orbitCanvas.getBoundingClientRect();
+      sceneWidth = bounds.width;
+      sceneHeight = bounds.height;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      orbitCanvas.width = Math.max(1, Math.round(sceneWidth * pixelRatio));
+      orbitCanvas.height = Math.max(1, Math.round(sceneHeight * pixelRatio));
+      orbitContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      renderOrbitScene(performance.now(), false);
+    }
+
+    function animateOrbitScene(timestamp) {
+      if (scenePaused || motionPreference.matches) {
+        sceneFrameId = 0;
+        renderOrbitScene(timestamp, false);
+        return;
+      }
+      renderOrbitScene(timestamp, true);
+      sceneFrameId = window.requestAnimationFrame(animateOrbitScene);
+    }
+
+    function updateSceneControl() {
+      const reducedMotion = motionPreference.matches;
+      scenePaused = reducedMotion || userPaused;
+      orbitScene.classList.toggle("is-paused", scenePaused);
+      sceneToggle.disabled = reducedMotion;
+      sceneToggle.setAttribute("aria-pressed", String(scenePaused));
+      sceneToggle.setAttribute(
+        "aria-label",
+        reducedMotion ? "3D animation paused by reduced-motion preference" : scenePaused ? "Play 3D animation" : "Pause 3D animation"
+      );
+      sceneToggle.textContent = reducedMotion ? "Motion off" : scenePaused ? "Play" : "Pause";
+      orbitHint.textContent = reducedMotion ? "3D field · reduced motion" : scenePaused ? "3D field · paused" : "3D field · hover to tilt";
+      if (scenePaused) {
+        window.cancelAnimationFrame(sceneFrameId);
+        sceneFrameId = 0;
+        renderOrbitScene(performance.now(), false);
+      } else if (!sceneFrameId) {
+        sceneFrameId = window.requestAnimationFrame(animateOrbitScene);
+      }
+    }
+
+    function setTheme(theme) {
+      const isLight = theme === "light";
+      document.documentElement.dataset.theme = isLight ? "light" : "dark";
+      themeButton.setAttribute("aria-pressed", String(isLight));
+      const nextTheme = isLight ? "dark" : "light";
+      themeButton.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+      themeButton.setAttribute("title", `Switch to ${nextTheme} theme`);
+      themeLabel.textContent = isLight ? "Dark" : "Light";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", isLight ? "#f4f7fb" : "#070a12");
+      renderOrbitScene(performance.now(), false);
+    }
+
+    setTheme("dark");
+    themeButton.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+    });
+
+    sceneToggle.addEventListener("click", () => {
+      if (motionPreference.matches) return;
+      userPaused = !userPaused;
+      updateSceneControl();
+    });
+
+    orbitScene.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || scenePaused || motionPreference.matches) return;
+      const bounds = orbitScene.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      targetPitch = .48 - y * .42;
+      targetRoll = x * .34;
+    });
+    orbitScene.addEventListener("pointerleave", () => {
+      targetPitch = .48;
+      targetRoll = 0;
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        navLinks.classList.remove("open");
+      }
+    });
+
+    resizeOrbitScene();
+    window.addEventListener("resize", resizeOrbitScene);
+    motionPreference.addEventListener("change", updateSceneControl);
+    updateSceneControl();
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>
